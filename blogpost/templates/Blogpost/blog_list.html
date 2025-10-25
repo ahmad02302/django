@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blog List</title>
+  </head>
+  <body>
+    <h1>Blog Posts</h1>
+    <ul>
+      <a href="{% url 'BlogPost:blog_create' %}">Create</a>
+      {% for post in posts %}
+      <li>
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.content }}</p>
+        <p><strong>Author:</strong> {{ post.author.bio }}</p>
+        <p><strong>Created on:</strong> {{ post.published_date }}</p>
+        <a href="{% url 'BlogPost:blog_update' post.id %}">Edit</a>
+        <a href="{% url 'BlogPost:blog_delete' post.id %}">Delete</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>
